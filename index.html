@@ -39,4 +39,526 @@
 
     * {
       box-sizing: border-box;
-      margin:
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 48px 20px 80px;
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 36px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: var(--text-sub);
+      max-width: 620px;
+    }
+
+    /* Controls: Search & Filter */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 14px 18px 14px 44px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text-main);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--text-sub);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-hover);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .count-info {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Card Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .card-category {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .card-date {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 12px;
+      color: var(--text-sub);
+      background: var(--bg);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 64px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-sub);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 560px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      animation: fadeUp 0.2s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      line-height: 1;
+    }
+
+    .modal-body {
+      font-size: 15px;
+      color: var(--text-sub);
+      margin-bottom: 24px;
+      white-space: pre-line;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 10px;
+    }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">ARCHIVE & PORTFOLIO</span>
+      <h1 id="siteTitle">나만의 지식 & 프로젝트 아카이브</h1>
+      <p class="subtitle" id="siteSubtitle">
+        직접 정리한 정보, 프로젝트 결과물, 유용한 리소스를 한곳에 모아둔 공간입니다.
+      </p>
+    </header>
+
+    <section class="controls" aria-label="검색 및 필터">
+      <div class="search-box">
+        <svg class="search-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="search" id="searchInput" placeholder="제목, 키워드, 태그로 검색하세요..." />
+      </div>
+
+      <div class="filter-bar">
+        <div class="tabs" id="categoryTabs"></div>
+        <span class="count-info" id="resultCount">총 0개</span>
+      </div>
+    </section>
+
+    <main class="grid" id="cardGrid"></main>
+
+    <footer>
+      © 2026 Personal Archive. Built with HTML/CSS/JS & Deployed on Vercel.
+    </footer>
+  </div>
+
+  <!-- 상세 보기 모달 -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <span class="card-category" id="modalCategory"></span>
+          <h2 id="modalTitle" style="margin-top: 10px; font-size: 21px;"></h2>
+        </div>
+        <button class="close-btn" id="closeModalBtn" aria-label="닫기">&times;</button>
+      </div>
+      <div class="modal-body" id="modalDetail"></div>
+      <div class="card-tags" id="modalTags" style="margin-bottom: 24px;"></div>
+      <div class="modal-footer">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" id="modalLink">바로가기 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // [수정 영역] 아래 배열의 데이터만 바꾸면 화면의 카드와 카테고리가 자동 생성됩니다.
+    // =========================================================================
+    const ARCHIVE_ITEMS = [
+      {
+        id: 1,
+        category: "프로젝트",
+        date: "2026.11",
+        title: "첫 번째 웹 프로젝트 아카이브",
+        summary: "GitHub와 Vercel을 연동하여 단일 index.html 구조로 빠르게 배포한 웹 서비스입니다.",
+        detail: "복잡한 빌드 도구 없이 순수 HTML, CSS, JavaScript만으로 구현했습니다.\n검색, 카테고리 필터링, 상세 모달 기능을 하나의 파일에 담아 유지보수가 간편합니다.",
+        tags: ["HTML", "Vercel", "웹개발"],
+        link: "https://github.com"
+      },
+      {
+        id: 2,
+        category: "가이드",
+        date: "2026.11",
+        title: "실무 활용 프롬프트 & 워크플로우 정리",
+        summary: "반복적인 문서 작성과 자료 조사를 효율화하기 위해 정리한 핵심 가이드입니다.",
+        detail: "목적별 입력 구조와 검증 체크리스트를 정리해 누구나 바로 적용할 수 있도록 구성했습니다.",
+        tags: ["가이드", "생산성", "정리"],
+        link: "https://notion.so"
+      },
+      {
+        id: 3,
+        category: "리소스",
+        date: "2026.10",
+        title: "자주 쓰는 무료 디자인·폰트 리소스 모음",
+        summary: "상업적 이용이 가능한 웹폰트, 아이콘, 컬러 팔레트 사이트를 선별했습니다.",
+        detail: "Pretendard 웹폰트, Heroicons, Lucide 아이콘 등 단일 HTML 페이지에서 CDN으로 바로 불러올 수 있는 리소스 목록입니다.",
+        tags: ["디자인", "웹폰트", "툴킷"],
+        link: "https://github.com"
+      },
+      {
+        id: 4,
+        category: "노트",
+        date: "2026.10",
+        title: "데이터 분석 및 리포트 기획 노트",
+        summary: "핵심 지표를 정의하고 의사결정에 필요한 인사이트를 도출하는 프레임워크입니다.",
+        detail: "현황 파악 → 문제 정의 → 가설 수립 → 실행 및 검증의 4단계로 정리한 실무 기록입니다.",
+        tags: ["기획", "데이터", "인사이트"],
+        link: "https://github.com"
+      }
+    ];
+
+    // 상태 관리
+    let selectedCategory = "전체";
+    let searchQuery = "";
+
+    const categoryTabsEl = document.getElementById("categoryTabs");
+    const cardGridEl = document.getElementById("cardGrid");
+    const searchInputEl = document.getElementById("searchInput");
+    const resultCountEl = document.getElementById("resultCount");
+
+    // 모달 요소
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    function getCategories() {
+      const unique = new Set(ARCHIVE_ITEMS.map(item => item.category));
+      return ["전체", ...unique];
+    }
+
+    function renderTabs() {
+      const categories = getCategories();
+      categoryTabsEl.innerHTML = categories.map(cat => `
+        <button class="tab-btn ${cat === selectedCategory ? "active" : ""}" data-category="${cat}">
+          ${cat}
+        </button>
+      `).join("");
+
+      categoryTabsEl.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedCategory = btn.dataset.category;
+          renderTabs();
+          renderCards();
+        });
+      });
+    }
+
+    function renderCards() {
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = ARCHIVE_ITEMS.filter(item => {
+        const matchCat = selectedCategory === "전체" || item.category === selectedCategory;
+        const matchQuery = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q) ||
+          item.tags.some(tag => tag.toLowerCase().includes(q));
+        return matchCat && matchQuery;
+      });
+
+      resultCountEl.textContent = `총 ${filtered.length}개`;
+
+      if (filtered.length === 0) {
+        cardGridEl.innerHTML = `
+          <div class="empty-state">
+            조건에 일치하는 항목이 없습니다. 검색어나 카테고리를 변경해 보세요.
+          </div>
+        `;
+        return;
+      }
+
+      cardGridEl.innerHTML = filtered.map(item => `
+        <article class="card" data-id="${item.id}">
+          <div>
+            <div class="card-top">
+              <span class="card-category">${item.category}</span>
+              <span class="card-date">${item.date}</span>
+            </div>
+            <h2 class="card-title">${item.title}</h2>
+            <p class="card-desc">${item.summary}</p>
+          </div>
+          <div class="card-tags">
+            ${item.tags.map(tag => `<span class="tag">#${tag}</span>`).join("")}
+          </div>
+        </article>
+      `).join("");
+
+      cardGridEl.querySelectorAll(".card").forEach(card => {
+        card.addEventListener("click", () => {
+          const item = ARCHIVE_ITEMS.find(d => d.id === Number(card.dataset.id));
+          if (item) openModal(item);
+        });
+      });
+    }
+
+    function openModal(item) {
+      document.getElementById("modalCategory").textContent = item.category;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalDetail").textContent = item.detail || item.summary;
+      document.getElementById("modalTags").innerHTML = item.tags.map(t => `<span class="tag">#${t}</span>`).join("");
+
+      const linkEl = document.getElementById("modalLink");
+      if (item.link) {
+        linkEl.href = item.link;
+        linkEl.style.display = "inline-flex";
+      } else {
+        linkEl.style.display = "none";
+      }
+
+      modalBackdrop.classList.add("open");
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+    }
+
+    searchInputEl.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderCards();
+    });
+
+    closeModalBtn.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    // 초기 렌더링
+    renderTabs();
+    renderCards();
+  </script>
+</body>
+</html>
